@@ -7,7 +7,13 @@ import {
   TALKS,
   type TalkVideo,
 } from '../data/lifethrufaithData';
-import { LabelRoll, Reveal, SafeImage } from './MotionPrimitives';
+import {
+  LabelRoll,
+  Reveal,
+  SafeImage,
+  ScrollHairline,
+  ScrollScaleFrame,
+} from './MotionPrimitives';
 
 export function WhatWeHelpWithSection({
   onSelectArea,
@@ -32,7 +38,7 @@ export function WhatWeHelpWithSection({
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-12">
           {/* Left Sticky Column matching reference */}
           <div className="lg:col-span-4">
-            <Reveal className="lg:sticky lg:top-28">
+            <Reveal variant="left" className="lg:sticky lg:top-28">
               <p className="mb-4 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#FFD36E]">
                 Groups for every journey
               </p>
@@ -70,50 +76,53 @@ export function WhatWeHelpWithSection({
               const isDimmed = hoveredIdx !== null && !isHovered;
 
               return (
-                <button
-                  key={group.id}
-                  type="button"
-                  onMouseEnter={() => setHoveredIdx(idx)}
-                  onFocus={() => setHoveredIdx(idx)}
-                  onClick={() => onSelectArea(`${group.title} (${group.audience})`)}
-                  className={`group flex w-full cursor-pointer items-center justify-between gap-6 border-b border-white/15 py-7 text-left transition-opacity duration-300 first:border-t sm:py-8 lg:py-9 ${
-                    isDimmed ? 'opacity-45' : 'opacity-100'
-                  }`}
-                >
-                  <div className="min-w-0 flex-1 pr-2">
-                    <h3
-                      className={`font-display text-[22px] font-normal leading-[1.22] tracking-[-0.015em] text-[#FFFFFF] transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] sm:text-[26px] lg:text-[28px] ${
-                        isHovered ? 'translate-x-2 text-[#FFD36E]' : ''
-                      }`}
-                    >
-                      {group.prompt}
-                    </h3>
-                    <p
-                      className={`mt-1.5 text-[13px] text-[#A9D8FF]/80 transition-all duration-300 ${
-                        isHovered
-                          ? 'translate-x-2 opacity-100'
-                          : 'opacity-0 max-h-0 overflow-hidden sm:max-h-none sm:opacity-65'
-                      }`}
-                    >
-                      {group.audience} · {group.when}
-                    </p>
-                  </div>
+                <Reveal key={group.id} delay={idx * 70} variant="right">
+                  <button
+                    type="button"
+                    onMouseEnter={() => setHoveredIdx(idx)}
+                    onFocus={() => setHoveredIdx(idx)}
+                    onClick={() => onSelectArea(`${group.title} (${group.audience})`)}
+                    className={`group flex w-full cursor-pointer items-center justify-between gap-6 border-b border-white/15 py-7 text-left transition-opacity duration-300 sm:py-8 lg:py-9 ${
+                      idx === 0 ? 'border-t' : ''
+                    } ${
+                      isDimmed ? 'opacity-45' : 'opacity-100'
+                    }`}
+                  >
+                    <div className="min-w-0 flex-1 pr-2">
+                      <h3
+                        className={`font-display text-[22px] font-normal leading-[1.22] tracking-[-0.015em] text-[#FFFFFF] transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] sm:text-[26px] lg:text-[28px] ${
+                          isHovered ? 'translate-x-2 text-[#FFD36E]' : ''
+                        }`}
+                      >
+                        {group.prompt}
+                      </h3>
+                      <p
+                        className={`mt-1.5 text-[13px] text-[#A9D8FF]/80 transition-all duration-300 ${
+                          isHovered
+                            ? 'translate-x-2 opacity-100'
+                            : 'opacity-0 max-h-0 overflow-hidden sm:max-h-none sm:opacity-65'
+                        }`}
+                      >
+                        {group.audience} · {group.when}
+                      </p>
+                    </div>
 
-                  <div className="flex shrink-0 items-center gap-4 sm:gap-6">
-                    <span className="hidden text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F4F7FC]/68 transition-colors duration-300 group-hover:text-[#FFD36E] sm:inline-block">
-                      {group.shortLabel}
-                    </span>
-                    <span
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                        isHovered
-                          ? 'scale-[1.08] border-[#FF6B35] bg-[#FF6B35] text-[#1C1A45]'
-                          : 'border-white/25 bg-transparent text-[#FFFFFF]'
-                      }`}
-                    >
-                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
-                  </div>
-                </button>
+                    <div className="flex shrink-0 items-center gap-4 sm:gap-6">
+                      <span className="hidden text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F4F7FC]/68 transition-colors duration-300 group-hover:text-[#FFD36E] sm:inline-block">
+                        {group.shortLabel}
+                      </span>
+                      <span
+                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          isHovered
+                            ? 'scale-[1.08] border-[#FF6B35] bg-[#FF6B35] text-[#1C1A45]'
+                            : 'border-white/25 bg-transparent text-[#FFFFFF]'
+                        }`}
+                      >
+                        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </span>
+                    </div>
+                  </button>
+                </Reveal>
               );
             })}
 
@@ -174,9 +183,11 @@ export function ServicesSection({
         </p>
       </div>
 
-      {/* Featured + 2-column Life Talks Cards with scale(1.04) hover zoom */}
+      <ScrollHairline className="mb-10" />
+
+      {/* Featured + 2-column Life Talks Cards with ScrollScaleFrame depth */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <Reveal className="lg:col-span-7">
+        <ScrollScaleFrame fromScale={0.93} yOffset={24} className="lg:col-span-7">
           <article
             onClick={() => onSelectTalk(featured)}
             className="group relative aspect-[4/3] h-full min-h-[420px] w-full cursor-pointer overflow-hidden rounded-[24px] bg-[#1E1B4B]"
@@ -215,11 +226,11 @@ export function ServicesSection({
               </div>
             </div>
           </article>
-        </Reveal>
+        </ScrollScaleFrame>
 
         <div className="grid grid-cols-1 gap-5 lg:col-span-5">
           {rest.map((talk, idx) => (
-            <Reveal key={talk.id} delay={idx * 90}>
+            <Reveal key={talk.id} delay={idx * 110} variant="right">
               <article
                 onClick={() => onSelectTalk(talk)}
                 className="group relative flex h-full min-h-[240px] cursor-pointer flex-col justify-between overflow-hidden rounded-[22px] bg-[#1E1B4B] p-6 text-[#FFFFFF]"
@@ -288,7 +299,8 @@ export function ApproachesSection() {
       </div>
 
       {/* Desktop horizontal expanding full-bleed PHOTO panels */}
-      <div className="hidden h-[520px] gap-3.5 lg:flex">
+      <ScrollScaleFrame fromScale={0.95} yOffset={28}>
+        <div className="hidden h-[520px] gap-3.5 lg:flex">
         {FOUR_LIGHTS.map((item) => {
           const active = activeId === item.id;
           return (
@@ -373,7 +385,8 @@ export function ApproachesSection() {
             </button>
           );
         })}
-      </div>
+        </div>
+      </ScrollScaleFrame>
 
       {/* Tablet / Mobile vertical accordion fallback */}
       <div className="flex flex-col gap-3 lg:hidden">

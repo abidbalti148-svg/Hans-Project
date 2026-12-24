@@ -11,7 +11,7 @@ export const IMAGES = {
   laughingCircle: '/assets/aistudio/image_a8d59420.png',
   churchWelcome: '/assets/aistudio/image_4132c563.png',
   womenEmbrace: '/assets/aistudio/image_ede511bf.png',
-  heroBanner: '/assets/aistudio/image_375ca6f0.png',
+  heroBanner: '/assets/aistudio/image_945de5cb.png',
   // Existing studio portraits & sunlit room details
   hero: '/src/assets/images/hero_therapy_sanctuary_1798136020202.jpg',
   hana: '/src/assets/images/therapist_portrait_hana_1798136021078.jpg',
@@ -31,6 +31,7 @@ export interface Leader {
   formats: AccessMode[];
   schedule: string;
   bio: string;
+  quote?: string;
   ministryArea: string;
   image: string;
   objectPosition?: string;
@@ -46,6 +47,7 @@ export const LEADERS: Leader[] = [
     formats: ['Online', 'In person'],
     schedule: 'Sun · 9:00 AM',
     bio: 'Leads LifeThruFaith’s mission with a passion for connecting faith to everyday life and real struggles. He creates grounded, honest conversations where seekers and lifelong believers alike feel welcome.',
+    quote: 'You never have to pretend life is simple to bring honest questions into this room.',
     ministryArea: 'Sunday teaching, life guidance & pastoral care',
     image: IMAGES.graham,
     objectPosition: '50% 18%',
@@ -59,6 +61,7 @@ export const LEADERS: Leader[] = [
     formats: ['Online'],
     schedule: 'Weekly · Online',
     bio: 'Oversees video and devotional creation, ensuring every message resonates honestly with seekers, young adults, and families exploring how Bible-based wisdom speaks into modern decisions.',
+    quote: 'Good devotionals slow down a busy morning and turn Scripture into quiet clarity.',
     ministryArea: 'Life Talks series, study materials & devotionals',
     image: IMAGES.hana,
     objectPosition: '50% 18%',
@@ -72,20 +75,22 @@ export const LEADERS: Leader[] = [
     formats: ['In person', 'Online'],
     schedule: 'Thu · 6:30 PM',
     bio: 'Builds connections with our audience and facilitates honest discussions around faith and purpose—both online and across local Faith Circles and community workshops.',
+    quote: 'Real growth happens around a table when people listen before they answer.',
     ministryArea: 'Faith Circles, outreach & community partnerships',
-    image: IMAGES.room,
-    objectPosition: '68% 22%',
+    image: IMAGES.warmHug,
+    objectPosition: '54% 18%',
     videoDuration: '0:58',
   },
   {
     id: 'jamie-lee',
     name: 'Jamie Lee',
     role: 'Community Guide',
-    focus: 'Welcoming first-time visitors & family connections',
+    focus: 'First-visit welcome, families & personal group matching',
     formats: ['In person', 'Online'],
-    schedule: 'Sun · 7:00 PM',
-    bio: '“We’re here to listen, share stories, and walk beside you—no pressure, just support.” Jamie helps new visitors find a comfortable pace, kids’ content, or a welcoming small group.',
-    ministryArea: 'New visitor welcome, families & Youth Q&A',
+    schedule: 'Mon–Fri · Welcome Desk',
+    bio: 'Jamie is the first warm voice you hear when visiting LifeThruFaith or planning your watch. She helps newcomers find the right Sunday gathering, kid-friendly resources, Faith Circle, or pastoral conversation without any pressure.',
+    quote: 'We’re here to listen, share stories, and walk beside you, no pressure, just support.',
+    ministryArea: 'New visitor welcome, families, Youth Q&A & prayer coordination',
     image: IMAGES.marisol,
     objectPosition: '50% 18%',
     videoDuration: '1:12',
@@ -464,5 +469,77 @@ export const FAQS = [
   {
     q: 'What is your faith foundation?',
     a: 'We guide people of every background through life’s toughest questions using honest stories and Bible-based insights, connecting faith to everyday moments.',
+  },
+];
+
+export const DEVOTIONALS: StoryItem[] = [
+  {
+    id: 'dev-morning-stillness',
+    topic: 'Weekly Devotional',
+    meta: '4 min read · Psalm 23:2–3',
+    title: 'Quiet mornings before the noise starts',
+    quote: 'A brief reflection on stepping away from urgency and letting peace set the tone for your day.',
+    author: 'Sarah Collins',
+    role: 'Content Director',
+    image: IMAGES.journal,
+    body: [
+      'Most days begin at full speed—notifications, errands, and conversations demanding answers before your feet hit the floor. Quiet reflection is not about escaping real life; it is about entering it steadier.',
+      'Psalm 23 speaks of quiet waters not as a distant vacation, but as a posture led right alongside everyday strain. Five unhurried minutes with one passage and one honest prayer can shift the rhythm of an entire morning.',
+      'Try this today: Before opening messages, ask quietly, “What needs my care today, and what can I release until tomorrow?”',
+    ],
+  },
+  {
+    id: 'dev-grace-at-work',
+    topic: 'Weekly Devotional',
+    meta: '5 min read · Colossians 3:23',
+    title: 'Carrying patience into ordinary work',
+    quote: 'When deadlines pile up and energy runs thin, faith shows up in tone, honesty, and steady kindness.',
+    author: 'Pastor Michael Green',
+    role: 'Lead Guide',
+    image: IMAGES.bibleStudy,
+    body: [
+      'It is easy to assume faith only belongs on Sunday mornings or in dramatic moments. Yet most of our lives unfold across emails, commutes, meetings, and dinner prep.',
+      'Doing ordinary work with care means treating the people beside you as neighbors rather than obstacles. Honesty when you are stretched, patience when someone slips, and gratitude for small wins quietly reshape a workplace.',
+      'Reflection prompt: Where can you bring calm clarity to one tense conversation this week?',
+    ],
+  },
+  {
+    id: 'dev-when-doubt-speaks',
+    topic: 'Weekly Devotional',
+    meta: '4 min read · Mark 9:24',
+    title: 'When honest doubt feels loud',
+    quote: 'Questions are not the opposite of faith—they are often the doorway to a deeper, truer trust.',
+    author: 'James Taylor',
+    role: 'Community Outreach Lead',
+    image: IMAGES.holdingHands,
+    body: [
+      'Many people quietly worry that asking hard questions disqualifies them from belonging. Yet Scripture is filled with honest laments, wrestlings, and prayers spoken with trembling hands.',
+      'In Mark 9, a father says simply: “I believe; help my unbelief.” That sentence was never turned away. It was met with compassion and real help.',
+      'You are allowed to bring unfinished questions. Growth rarely happens in a single leap—it happens one honest conversation at a time.',
+    ],
+  },
+];
+
+export const LIVE_QA_TOPICS = [
+  {
+    id: 'qa-doubt',
+    when: 'Next Live Session · First Tuesday',
+    question: 'Does asking hard questions mean my faith is weak?',
+    host: 'Pastor Michael Green & Jamie Lee',
+    audience: 'Teens & Adults',
+  },
+  {
+    id: 'qa-family',
+    when: 'Community Workshop · Monthly',
+    question: 'How do we keep peace when family conversations turn tense?',
+    host: 'Sarah Collins & Maya Davis',
+    audience: 'Families & Couples',
+  },
+  {
+    id: 'qa-burnout',
+    when: 'Youth & Young Adults Q&A',
+    question: 'How do I discern purpose when I feel burnt out?',
+    host: 'James Taylor & Rachel Kim',
+    audience: '18–35 & Young Adults',
   },
 ];

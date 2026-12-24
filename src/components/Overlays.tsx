@@ -66,6 +66,11 @@ export function LeaderModal({
             <p className="mt-4 text-[15px] leading-[1.65] text-[#555A77]">
               {leader.bio}
             </p>
+            {leader.quote && (
+              <blockquote className="mt-5 rounded-[14px] bg-[#F4F7FC] p-4 font-display text-[17px] italic leading-snug text-[#1C1A45]">
+                “{leader.quote}”
+              </blockquote>
+            )}
 
             <dl className="mt-6 grid grid-cols-2 gap-4 border-y border-[#E2E6F0] py-5 text-[14px]">
               <div>

@@ -5,7 +5,7 @@ import {
   type AccessMode,
   type Leader,
 } from '../data/lifethrufaithData';
-import { LabelRoll, Reveal, SafeImage } from './MotionPrimitives';
+import { LabelRoll, Reveal, SafeImage, ScrollHairline } from './MotionPrimitives';
 
 type FilterValue = 'All' | AccessMode;
 
@@ -32,7 +32,7 @@ export function TherapistsSection({
     >
       <div className="mx-auto max-w-[1400px] px-6 py-24 sm:px-10 lg:px-12 lg:py-28">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <Reveal className="max-w-[580px]">
+          <Reveal variant="left" className="max-w-[580px]">
             <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#C2410C]">
               Meet our team
             </p>
@@ -68,9 +68,11 @@ export function TherapistsSection({
           </div>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <ScrollHairline className="mt-8" />
+
+        <div className="mt-10 grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {visibleLeaders.map((leader, idx) => (
-            <Reveal key={leader.id} delay={idx * 70}>
+            <Reveal key={leader.id} delay={idx * 90} variant="scale">
               <article className="group flex h-full flex-col">
                 <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[20px] bg-[#E2E6F0]">
                   <button

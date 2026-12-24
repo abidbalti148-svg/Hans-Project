@@ -179,16 +179,20 @@ export function VerticalScrollTrack({
   );
 }
 
+export type RevealVariant = 'up' | 'left' | 'right' | 'scale' | 'mask';
+
 export function Reveal({
   children,
   className = '',
   delay = 0,
   blur = false,
+  variant = 'up',
 }: {
   children: React.ReactNode;
   className?: string;
   delay?: number;
   blur?: boolean;
+  variant?: RevealVariant;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -210,7 +214,7 @@ export function Reveal({
           }
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+      { threshold: 0.1, rootMargin: '0px 0px -36px 0px' },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -222,7 +226,175 @@ export function Reveal({
       className={`reveal-item ${className}`}
       data-visible={visible ? 'true' : 'false'}
       data-blur={blur ? 'true' : 'false'}
+      data-variant={variant}
       style={{ transitionDelay: `${delay}ms` }}
+    >
+      {children}
+    </div>
+  );
+}
+
+export function ScrollHairline({
+  className = '',
+  color = 'bg-[#E2E6F0]',
+}: {
+  className?: string;
+  color?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setVisible(true);
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.1 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      className={`scroll-hairline h-px w-full ${color} ${className}`}
+      data-visible={visible ? 'true' : 'false'}
+    />
+  );
+}
+
+export function ScrollScaleFrame({
+  children,
+  className = '',
+  fromScale = 0.94,
+  yOffset = 26,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  fromScale?: number;
+  yOffset?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState(1);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setProgress(1);
+      return;
+    }
+
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      const el = ref.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const start = vh * 1.02;
+      const end = vh * 0.42;
+      const raw = (start - rect.top) / Math.max(1, start - end);
+      setProgress(Math.min(1, Math.max(0, raw)));
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const eased = 1 - Math.pow(1 - progress, 3);
+  const scale = fromScale + (1 - fromScale) * eased;
+  const translateY = yOffset * (1 - eased);
+
+  return (
+    <div
+      ref={ref}
+      className={`will-change-transform ${className}`}
+      style={{
+        transform: `translate3d(0, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`,
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+export function ScrollParallaxLayer({
+  children,
+  className = '',
+  speed = 0.14,
+  fadeOut = false,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  speed?: number;
+  fadeOut?: boolean;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [state, setState] = useState({ y: 0, opacity: 1 });
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      const el = ref.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const scrolled = Math.max(0, -rect.top);
+      const y = scrolled * speed;
+      const opacity = fadeOut
+        ? Math.max(0.25, 1 - scrolled / Math.max(1, vh * 0.9))
+        : 1;
+      setState({ y, opacity });
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [speed, fadeOut]);
+
+  return (
+    <div
+      ref={ref}
+      className={`will-change-transform ${className}`}
+      style={{
+        transform: `translate3d(0, ${state.y.toFixed(1)}px, 0)`,
+        opacity: state.opacity,
+      }}
     >
       {children}
     </div>

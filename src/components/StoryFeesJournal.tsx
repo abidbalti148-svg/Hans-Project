@@ -11,8 +11,9 @@ import {
 } from '../data/lifethrufaithData';
 import {
   LabelRoll,
+  ParallaxFrame,
   Reveal,
-  SafeImage,
+  ScrollHairline,
   VerticalScrollTrack,
 } from './MotionPrimitives';
 
@@ -57,29 +58,32 @@ export function HowItStartsSection() {
 
             <div className="flex flex-col gap-16 sm:gap-20">
               {WEEKLY_GATHERINGS.map((item, idx) => (
-                <Reveal key={item.number} delay={idx * 60}>
+                <Reveal key={item.number} delay={idx * 70} variant="up">
                   <article className="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-7">
                     {/* Number circle node */}
                     <div className="relative z-10 flex h-[43px] w-[43px] shrink-0 items-center justify-center rounded-full border border-[#D4DAE8] bg-[#F4F7FC] font-display tabular-nums text-[15px] text-[#555A77]">
                       {item.number}
                     </div>
 
-                    {/* Photo card + clean caption below */}
+                    {/* Photo card with live scroll parallax + clean caption below */}
                     <div className="min-w-0 flex-1">
                       <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-[22px] bg-[#1E1B4B]">
-                        <SafeImage
+                        <ParallaxFrame
                           src={item.image}
                           alt={item.title}
+                          strength={34}
                           objectPosition={item.objectPosition}
-                          className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
-                        />
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#1E1B4B]/65 to-transparent"
-                        />
-                        <div className="absolute bottom-4 left-4 inline-flex items-center rounded-full border border-white/20 bg-[#1E1B4B]/62 px-4 py-1.5 text-[13px] font-medium text-[#FFFFFF] backdrop-blur-md">
-                          {item.day} · {item.time}
-                        </div>
+                          className="h-full w-full"
+                          imgClassName="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                        >
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#1E1B4B]/65 to-transparent"
+                          />
+                          <div className="absolute bottom-4 left-4 inline-flex items-center rounded-full border border-white/20 bg-[#1E1B4B]/62 px-4 py-1.5 text-[13px] font-medium text-[#FFFFFF] backdrop-blur-md">
+                            {item.day} · {item.time}
+                          </div>
+                        </ParallaxFrame>
                       </div>
 
                       <h3 className="mt-5 text-[19px] font-semibold leading-snug tracking-[-0.015em] text-[#1C1A45]">
@@ -117,7 +121,7 @@ export function BentoSection() {
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         {/* Deep Night Indigo Feature Card (col-span-2) */}
-        <Reveal className="flex flex-col justify-between rounded-[24px] bg-[#1E1B4B] p-8 text-[#FFFFFF] md:col-span-2 lg:min-h-[300px]">
+        <Reveal variant="left" className="flex flex-col justify-between rounded-[24px] bg-[#1E1B4B] p-8 text-[#FFFFFF] md:col-span-2 lg:min-h-[300px]">
           <div className="flex items-center gap-2 text-[13px] text-[#FFD36E]">
             <HeartHandshake className="h-4 w-4" />
             <span>First time visiting?</span>
@@ -133,35 +137,38 @@ export function BentoSection() {
         </Reveal>
 
         {/* Community Encouragement Photo Card (col-span-2) */}
-        <Reveal delay={80} className="relative overflow-hidden rounded-[24px] bg-[#F4F7FC] md:col-span-2 lg:min-h-[300px]">
-          <SafeImage
+        <Reveal variant="right" delay={90} className="relative overflow-hidden rounded-[24px] bg-[#F4F7FC] md:col-span-2 lg:min-h-[300px]">
+          <ParallaxFrame
             src={IMAGES.encouragement}
             alt="Community members warmly encouraging a friend in a bright room"
+            strength={28}
             objectPosition="50% 22%"
-            className="h-full max-h-[320px] w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.04]"
-          />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1E1B4B]/70 via-transparent to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 flex flex-wrap gap-x-6 gap-y-2 p-6 text-[#FFFFFF]">
-            <div>
-              <p className="font-display text-[24px] leading-none text-[#FFD36E]">Thousands</p>
-              <p className="mt-1 text-[12px] text-[#F4F7FC]/85">viewers joined this year</p>
+            className="h-full max-h-[320px] min-h-[280px] w-full"
+          >
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1E1B4B]/70 via-transparent to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 flex flex-wrap gap-x-6 gap-y-2 p-6 text-[#FFFFFF]">
+              <div>
+                <p className="font-display text-[24px] leading-none text-[#FFD36E]">Thousands</p>
+                <p className="mt-1 text-[12px] text-[#F4F7FC]/85">viewers joined this year</p>
+              </div>
+              <div>
+                <p className="font-display text-[24px] leading-none text-[#FFD36E]">Dozens</p>
+                <p className="mt-1 text-[12px] text-[#F4F7FC]/85">interactive group sessions</p>
+              </div>
+              <div>
+                <p className="font-display text-[24px] leading-none text-[#FFD36E]">Five</p>
+                <p className="mt-1 text-[12px] text-[#F4F7FC]/85">community partners</p>
+              </div>
             </div>
-            <div>
-              <p className="font-display text-[24px] leading-none text-[#FFD36E]">Dozens</p>
-              <p className="mt-1 text-[12px] text-[#F4F7FC]/85">interactive group sessions</p>
-            </div>
-            <div>
-              <p className="font-display text-[24px] leading-none text-[#FFD36E]">Five</p>
-              <p className="mt-1 text-[12px] text-[#F4F7FC]/85">community partners</p>
-            </div>
-          </div>
+          </ParallaxFrame>
         </Reveal>
 
         {/* First visit practical details across 4 clean cards */}
         {FIRST_VISIT_INFO.map((info, idx) => (
           <Reveal
             key={info.label}
-            delay={idx * 60}
+            delay={idx * 80}
+            variant="scale"
             className={`flex flex-col justify-between rounded-[22px] border border-[#E2E6F0] p-6 ${
               idx === 0
                 ? 'bg-sunrise text-[#1C1A45]'
@@ -395,20 +402,24 @@ export function JournalSection({
         </p>
       </div>
 
+      <ScrollHairline className="mb-10" />
+
       {/* 3-Column 4:3 Stories Grid */}
       <div className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-3">
         {STORIES.map((story, idx) => (
-          <Reveal key={story.id} delay={idx * 80}>
+          <Reveal key={story.id} delay={idx * 100} variant="scale">
             <article
               onClick={() => onSelectArticle(story)}
               className="group flex h-full cursor-pointer flex-col"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-[#F4F7FC]">
-                <SafeImage
+                <ParallaxFrame
                   src={story.image}
                   alt={story.author}
+                  strength={24}
                   objectPosition="50% 22%"
-                  className="h-full w-full object-cover transition-transform duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                  className="h-full w-full"
+                  imgClassName="transition-transform duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                 />
               </div>
 

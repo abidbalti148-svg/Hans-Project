@@ -6,6 +6,7 @@ import {
   ParallaxFrame,
   Reveal,
   SafeImage,
+  ScrollScaleFrame,
 } from './MotionPrimitives';
 
 export function ConsultationSection({
@@ -51,7 +52,8 @@ export function ConsultationSection({
       id="prayer"
       className="mx-auto max-w-[1400px] px-4 py-12 sm:px-6 lg:px-8 lg:py-20"
     >
-      <div className="grid grid-cols-1 gap-10 overflow-hidden rounded-[28px] bg-[#1E1B4B] p-7 text-[#FFFFFF] sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14">
+      <ScrollScaleFrame fromScale={0.95} yOffset={28}>
+        <div className="grid grid-cols-1 gap-10 overflow-hidden rounded-[28px] bg-[#1E1B4B] p-7 text-[#FFFFFF] sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14">
         {/* Left copy + crisis note */}
         <div className="flex flex-col justify-between lg:col-span-5">
           <div>
@@ -265,7 +267,8 @@ export function ConsultationSection({
             </form>
           )}
         </div>
-      </div>
+        </div>
+      </ScrollScaleFrame>
     </section>
   );
 }
@@ -296,35 +299,36 @@ export function FaqSection() {
           {FAQS.map((item, idx) => {
             const isOpen = openIdx === idx;
             return (
-              <div
-                key={item.q}
-                className="border-b border-[#E2E6F0] first:border-t"
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenIdx(isOpen ? null : idx)}
-                  aria-expanded={isOpen}
-                  className="flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left"
+              <Reveal key={item.q} delay={idx * 65} variant="right">
+                <div
+                  className={`border-b border-[#E2E6F0] ${idx === 0 ? 'border-t' : ''}`}
                 >
-                  <span className="font-display text-[21px] font-medium leading-[1.25] tracking-[-0.01em] text-[#1C1A45] sm:text-[23px]">
-                    {item.q}
-                  </span>
-                  <span
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E2E6F0] text-[#1C1A45] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      isOpen ? 'rotate-45 border-[#1C1A45] bg-[#1C1A45] text-[#FFFFFF]' : ''
-                    }`}
+                  <button
+                    type="button"
+                    onClick={() => setOpenIdx(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    className="flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left"
                   >
-                    <Plus className="h-4 w-4" />
-                  </span>
-                </button>
-                <div className="accordion-panel" data-open={isOpen ? 'true' : 'false'}>
-                  <div className="accordion-panel-inner">
-                    <p className="max-w-[640px] pb-6 text-[15px] leading-[1.65] text-[#555A77]">
-                      {item.a}
-                    </p>
+                    <span className="font-display text-[21px] font-medium leading-[1.25] tracking-[-0.01em] text-[#1C1A45] sm:text-[23px]">
+                      {item.q}
+                    </span>
+                    <span
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E2E6F0] text-[#1C1A45] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isOpen ? 'rotate-45 border-[#1C1A45] bg-[#1C1A45] text-[#FFFFFF]' : ''
+                      }`}
+                    >
+                      <Plus className="h-4 w-4" />
+                    </span>
+                  </button>
+                  <div className="accordion-panel" data-open={isOpen ? 'true' : 'false'}>
+                    <div className="accordion-panel-inner">
+                      <p className="max-w-[640px] pb-6 text-[15px] leading-[1.65] text-[#555A77]">
+                        {item.a}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             );
           })}
         </div>

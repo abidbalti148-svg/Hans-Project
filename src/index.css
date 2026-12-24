@@ -153,12 +153,31 @@ body {
 /* Reveal transitions */
 .reveal-item {
   opacity: 0;
-  transform: translate3d(0, 24px, 0);
+  transform: translate3d(0, 28px, 0);
   transition:
     opacity 0.9s var(--ease-attune),
-    transform 0.9s var(--ease-attune),
-    filter 0.9s var(--ease-attune);
+    transform 0.95s var(--ease-attune),
+    filter 0.9s var(--ease-attune),
+    clip-path 1.05s var(--ease-attune);
   will-change: transform, opacity;
+}
+
+.reveal-item[data-variant="left"] {
+  transform: translate3d(-32px, 0, 0);
+}
+
+.reveal-item[data-variant="right"] {
+  transform: translate3d(32px, 0, 0);
+}
+
+.reveal-item[data-variant="scale"] {
+  transform: translate3d(0, 22px, 0) scale(0.95);
+}
+
+.reveal-item[data-variant="mask"] {
+  opacity: 1;
+  transform: translate3d(0, 14px, 0) scale(1.03);
+  clip-path: inset(10% 0% 100% 0% round 20px);
 }
 
 .reveal-item[data-blur="true"] {
@@ -167,8 +186,40 @@ body {
 
 .reveal-item[data-visible="true"] {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(1);
   filter: blur(0px);
+}
+
+.reveal-item[data-variant="mask"][data-visible="true"] {
+  clip-path: inset(0% 0% 0% 0% round 20px);
+}
+
+/* Scroll-drawn editorial divider */
+.scroll-hairline {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.1s var(--ease-attune);
+  will-change: transform;
+}
+
+.scroll-hairline[data-visible="true"] {
+  transform: scaleX(1);
+}
+
+/* Hero initial subtle rise */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter {
+  animation: heroRise 0.9s var(--ease-attune) both;
 }
 
 /* FAQ smooth accordion */
@@ -196,6 +247,7 @@ body {
     scroll-behavior: auto;
   }
   .reveal-item,
+  .scroll-hairline,
   .label-roll-inner,
   .label-roll-clone,
   .attune-underline::after,
@@ -203,9 +255,16 @@ body {
   .approach-panel {
     transition: none !important;
   }
+  .hero-enter {
+    animation: none !important;
+  }
   .reveal-item {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
+    clip-path: none !important;
+  }
+  .scroll-hairline {
+    transform: scaleX(1) !important;
   }
 }

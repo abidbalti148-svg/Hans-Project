@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Header } from './components/Header';
 import { HeroSection, StatementSection } from './components/HeroAndStatement';
 import { TherapistsSection } from './components/TherapistsSection';
+import { DevotionalsAndQASection } from './components/DevotionalsAndQA';
 import {
   ApproachesSection,
   ServicesSection,
@@ -68,6 +69,10 @@ export default function App() {
             setVideoLeader(null);
             setVideoTalk(talk);
           }}
+        />
+        <DevotionalsAndQASection
+          onReadDevotional={setSelectedStory}
+          onAskQuestion={(topic) => scrollToPrayer(topic)}
         />
         <ApproachesSection />
         <HowItStartsSection />

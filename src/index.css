@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Figtree", system-ui, -apple-system, sans-serif;
+
+  /* LifeThruFaith Color Scheme */
+  --color-white: #ffffff;
+  --color-surface: #f4f7fc;
+  --color-ink: #1c1a45;
+  --color-muted: #555a77;
+  --color-line: #e2e6f0;
+  --color-peach: #ffb591;
+  --color-golden: #ffd36e;
+  --color-sky: #a9d8ff;
+  --color-sky-deep: #1f6fc5;
+  --color-accent: #ff6b35;
+  --color-accent-deep: #c2410c;
+  --color-night: #1e1b4b;
+
+  --ease-attune: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-attune-io: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root {
+  color-scheme: light;
+  --ease-attune: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-attune-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --sunrise: linear-gradient(160deg, #ffd9c4 0%, #ffe8a8 42%, #d6ecff 100%);
+  --sunrise-strong: linear-gradient(100deg, #ffb591, #ffd36e 50%, #a9d8ff);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  background-color: #ffffff;
+  color: #1c1a45;
+  font-family: "Figtree", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #ffffff;
+  color: #1c1a45;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #ffd36e;
+  color: #1c1a45;
+}
+
+.font-display {
+  font-family: "Fraunces", Georgia, serif;
+  font-variation-settings: "opsz" 72, "SOFT" 40;
+}
+
+.bg-sunrise {
+  background: var(--sunrise);
+}
+
+.bg-sunrise-strong {
+  background: var(--sunrise-strong);
+}
+
+/* Label Roll Dual-Text Hover Effect */
+.label-roll {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.15;
+}
+
+.label-roll-inner {
+  display: inline-block;
+  transition: transform 0.38s var(--ease-attune);
+  will-change: transform;
+}
+
+.label-roll-clone {
+  position: absolute;
+  inset: 0;
+  transform: translateY(115%);
+  transition: transform 0.38s var(--ease-attune);
+  will-change: transform;
+}
+
+.group:hover .label-roll-inner,
+.label-roll-trigger:hover .label-roll-inner {
+  transform: translateY(-115%);
+}
+
+.group:hover .label-roll-clone,
+.label-roll-trigger:hover .label-roll-clone {
+  transform: translateY(0%);
+}
+
+/* Animated underline nav link */
+.attune-underline {
+  position: relative;
+}
+
+.attune-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s var(--ease-attune);
+}
+
+.attune-underline:hover::after,
+.attune-underline[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Progressive Blur Overlay Layers */
+.progressive-blur-bottom {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 55%;
+}
+
+.progressive-blur-layer-1 {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 40%, black 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 40%, black 100%);
+}
+
+.progressive-blur-layer-2 {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  mask-image: linear-gradient(to bottom, transparent 28%, black 70%, black 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 28%, black 70%, black 100%);
+}
+
+.progressive-blur-layer-3 {
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  mask-image: linear-gradient(to bottom, transparent 55%, black 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 55%, black 100%);
+}
+
+/* Reveal transitions */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.9s var(--ease-attune),
+    transform 0.9s var(--ease-attune),
+    filter 0.9s var(--ease-attune);
+  will-change: transform, opacity;
+}
+
+.reveal-item[data-blur="true"] {
+  filter: blur(8px);
+}
+
+.reveal-item[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0px);
+}
+
+/* FAQ smooth accordion */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.42s var(--ease-attune);
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-panel-inner {
+  overflow: hidden;
+}
+
+/* Approach panel flex transition */
+.approach-panel {
+  transition: flex-grow 0.65s var(--ease-attune), background-color 0.4s var(--ease-attune);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-item,
+  .label-roll-inner,
+  .label-roll-clone,
+  .attune-underline::after,
+  .accordion-panel,
+  .approach-panel {
+    transition: none !important;
+  }
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

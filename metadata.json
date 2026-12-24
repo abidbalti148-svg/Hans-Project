@@ -1,0 +1,6 @@
+{
+  "name": "Attune — Therapy Practice",
+  "description": "A calm editorial therapy and counseling practice experience with clinician filtering, interactive approaches, transparent fees, journal reader, and consultation booking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -50,8 +50,9 @@ export function ConsultationSection({
   return (
     <section
       id="prayer"
-      className="mx-auto max-w-[1400px] px-4 py-12 sm:px-6 lg:px-8 lg:py-20"
+      className="relative z-10 w-full bg-[#FFFFFF]"
     >
+      <div className="mx-auto max-w-[1400px] px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
       <ScrollScaleFrame fromScale={0.95} yOffset={28}>
         <div className="grid grid-cols-1 gap-10 overflow-hidden rounded-[28px] bg-[#1E1B4B] p-7 text-[#FFFFFF] sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14">
         {/* Left copy + crisis note */}
@@ -269,6 +270,7 @@ export function ConsultationSection({
         </div>
         </div>
       </ScrollScaleFrame>
+      </div>
     </section>
   );
 }
@@ -279,8 +281,9 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="mx-auto max-w-[1400px] border-t border-[#E2E6F0] px-6 py-24 sm:px-10 lg:px-12 lg:py-28"
+      className="relative z-10 w-full border-t border-[#E2E6F0] bg-[#FFFFFF]"
     >
+      <div className="mx-auto max-w-[1400px] px-6 py-24 sm:px-10 lg:px-12 lg:py-28">
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
         <Reveal className="lg:col-span-4">
           <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#C2410C]">
@@ -333,6 +336,7 @@ export function FaqSection() {
           })}
         </div>
       </div>
+      </div>
     </section>
   );
 }
@@ -349,7 +353,7 @@ export function Footer({ onWatchClick }: { onWatchClick: () => void }) {
   };
 
   return (
-    <footer id="location" className="px-2 pb-2 pt-8 sm:px-3 sm:pb-3">
+    <footer id="location" className="relative z-10 bg-[#FFFFFF] px-2 pb-2 pt-8 sm:px-3 sm:pb-3">
       <div className="relative overflow-hidden rounded-[24px] bg-[#1E1B4B] text-[#FFFFFF] sm:rounded-[28px]">
         <ParallaxFrame
           src={IMAGES.goldenGroup}

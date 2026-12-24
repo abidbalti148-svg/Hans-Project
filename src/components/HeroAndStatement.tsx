@@ -7,7 +7,6 @@ import {
   Reveal,
   ScrollFill,
   ScrollHairline,
-  ScrollParallaxLayer,
 } from './MotionPrimitives';
 
 function getNextSundayCountdown() {
@@ -35,41 +34,115 @@ export function HeroSection({
   onWatchLive: () => void;
 }) {
   const [countdown, setCountdown] = useState(getNextSundayCountdown);
+  const [scrollRatio, setScrollRatio] = useState(0);
 
   useEffect(() => {
     const id = window.setInterval(() => setCountdown(getNextSundayCountdown()), 1000);
     return () => window.clearInterval(id);
   }, []);
 
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      const ratio = Math.min(1, Math.max(0, window.scrollY / Math.max(1, window.innerHeight * 0.95)));
+      setScrollRatio(ratio);
+    };
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const heroZoom = 1 + scrollRatio * 0.16;
+  const blurOpacity = Math.min(0.95, Math.pow(scrollRatio, 0.95) * 1.0);
+  const colorFadeOpacity = Math.min(0.68, Math.pow(scrollRatio, 1.0) * 0.72);
+  const contentOpacity = Math.max(0, 1 - scrollRatio * 1.85);
+  const contentLiftY = scrollRatio * -56;
+  const frameInset = Math.max(0, (1 - scrollRatio * 1.3) * 12);
+  const frameRadius = Math.max(0, (1 - scrollRatio * 1.3) * 28);
+
   return (
-    <section id="top" className="px-2 pt-2 sm:px-3 sm:pt-3">
-      <div className="relative flex min-h-[88vh] w-full flex-col justify-end overflow-hidden rounded-[24px] bg-[#1E1B4B] sm:min-h-[92vh] sm:rounded-[28px]">
-        {/* Crisp full-bleed parallax photograph with clear upper canvas */}
-        <ParallaxFrame
+    <section
+      id="top"
+      className="sticky top-0 z-0 h-screen"
+      style={{
+        padding: `${frameInset.toFixed(1)}px`,
+      }}
+    >
+      <div
+        className="relative flex h-full w-full flex-col justify-end overflow-hidden bg-[#1E1B4B]"
+        style={{
+          borderRadius: `${frameRadius.toFixed(1)}px`,
+        }}
+      >
+        {/* Crisp full-bleed hero photograph zooming IN smoothly on scroll */}
+        <div
+          className="pointer-events-none absolute inset-0 will-change-transform"
+          style={{
+            transform: `scale(${heroZoom.toFixed(4)})`,
+            transformOrigin: '50% 44%',
+          }}
+        >
+          <ParallaxFrame
+            src={IMAGES.heroBanner}
+            alt="Diverse circle of people holding hands together looking toward warm light"
+            className="!absolute inset-0 h-full w-full"
+            imgClassName="hero-banner-zoom"
+            strength={26}
+            objectPosition="50% 48%"
+          />
+        </div>
+
+        {/* Attune-style Blur Copy: soft full-bleed blurred duplicate fading in on scroll */}
+        <img
           src={IMAGES.heroBanner}
-          alt="Diverse circle of people holding hands together looking toward warm light"
-          className="!absolute inset-0 h-full w-full"
-          strength={30}
-          objectPosition="50% 48%"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-12 h-[calc(100%+96px)] w-[calc(100%+96px)] object-cover object-[50%_48%] will-change-transform"
+          style={{
+            filter: 'blur(38px) saturate(0.85)',
+            opacity: blurOpacity,
+            transform: `scale(${(heroZoom * 1.04).toFixed(4)})`,
+          }}
+        />
+
+        {/* Attune-style Scroll Shade: deep indigo wash slowly blending over the blurred photo */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[#1E1B4B]"
+          style={{ opacity: colorFadeOpacity }}
         />
 
         {/* Progressive blur stack strictly concentrated near the bottom edge (Attune match) */}
-        <div className="progressive-blur-bottom !h-[42%]">
+        <div
+          className="progressive-blur-bottom !h-[42%]"
+          style={{ opacity: Math.max(0, 1 - scrollRatio * 1.2) }}
+        >
           <div className="progressive-blur-layer-1 absolute inset-0" />
           <div className="progressive-blur-layer-2 absolute inset-0" />
           <div className="progressive-blur-layer-3 absolute inset-0" />
         </div>
 
-        {/* Measured scrim: preserves brightness of the circle of hands while guaranteeing AA text contrast */}
+        {/* Measured base scrim: preserves brightness while guaranteeing AA text contrast */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1E1B4B]/90 via-[#1E1B4B]/24 to-[#1E1B4B]/22"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1E1B4B]/88 via-[#1E1B4B]/22 to-[#1E1B4B]/20"
         />
 
-        {/* Editorial Hero Footer Stack with scroll-linked depth */}
-        <ScrollParallaxLayer
-          speed={-0.12}
-          className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-col justify-end gap-8 px-6 pb-8 pt-44 sm:px-10 sm:pb-11 lg:flex-row lg:items-end lg:justify-between lg:px-12 lg:pb-12"
+        {/* Editorial Hero Footer Stack that lifts & fades out before Statement rises */}
+        <div
+          className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-col justify-end gap-8 px-6 pb-8 pt-36 will-change-transform sm:px-10 sm:pb-11 lg:flex-row lg:items-end lg:justify-between lg:px-12 lg:pb-12"
+          style={{
+            opacity: contentOpacity,
+            transform: `translate3d(0, ${contentLiftY.toFixed(1)}px, 0)`,
+          }}
         >
           <div className="max-w-[660px]">
             <p className="hero-enter mb-3.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#FFD36E]">
@@ -171,7 +244,7 @@ export function HeroSection({
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
           </div>
-        </ScrollParallaxLayer>
+        </div>
       </div>
     </section>
   );
@@ -179,40 +252,60 @@ export function HeroSection({
 
 export function StatementSection() {
   const stats = [
-    { value: '3', label: 'Weekly video series released online' },
-    { value: '15', label: 'Devotionals released every month' },
-    { value: 'Countless', label: 'Space opened for questions & seekers' },
+    { value: '3', unit: 'weekly', label: 'Video series released online each week' },
+    { value: '15', unit: 'monthly', label: 'Devotionals released every month for reflection' },
+    { value: '4', unit: 'lights', label: 'Core values guiding every story & gathering' },
+    { value: 'Open', unit: 'always', label: 'Space for honest questions & curious seekers' },
   ];
 
   return (
-    <section className="mx-auto max-w-[1400px] px-6 py-24 sm:px-10 lg:px-12 lg:py-32">
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-        <Reveal variant="left" className="lg:col-span-3">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#C2410C]">
-            Four lights
-          </p>
-        </Reveal>
+    <section className="relative z-10 flex min-h-[88vh] w-full items-center bg-transparent">
+      <div className="mx-auto w-full max-w-[1400px] px-6 py-24 sm:px-10 lg:px-12 lg:py-32">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          <Reveal variant="left" className="lg:col-span-3 lg:pt-3">
+            <p className="inline-flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#FFFFFF]/88">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#FF6B35]" aria-hidden="true" />
+              Four lights
+            </p>
+          </Reveal>
 
-        <div className="lg:col-span-9">
-          <ScrollFill
-            as="h2"
-            text="Many come with questions about faith, purpose, or life’s challenges. You don’t need all the answers to start your journey here—honest stories and Bible-based insights meet you right where you are."
-            className="font-display text-balance text-[28px] font-medium leading-[1.16] tracking-[-0.015em] text-[#1C1A45] sm:text-[34px] lg:text-[42px]"
-          />
+          <div className="lg:col-span-9">
+            <ScrollFill
+              as="h2"
+              text="Many come with questions about faith, purpose, or life’s challenges. You don’t need all the answers to start your journey here—honest stories and Bible-based insights meet you right where you are."
+              className="font-display text-balance text-[30px] font-normal leading-[1.15] tracking-[-0.02em] text-[#FFFFFF] sm:text-[38px] lg:text-[46px]"
+            />
 
-          <ScrollHairline className="mt-14" />
+            <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
+              {stats.map((item, idx) => (
+                <Reveal key={item.label} delay={idx * 90} blur variant="up">
+                  <ScrollHairline color="bg-white/24" className="mb-5" />
+                  <p className="font-display tabular-nums text-[36px] font-normal leading-none tracking-[-0.02em] text-[#FFFFFF] sm:text-[42px]">
+                    {item.value}
+                    <em className="ml-1 font-normal italic text-[0.58em] text-[#F4F7FC]/85">
+                      {item.unit}
+                    </em>
+                  </p>
+                  <p className="mt-3 text-[13px] leading-[1.5] text-[#F4F7FC]/78">
+                    {item.label}
+                  </p>
+                </Reveal>
+              ))}
+            </div>
 
-          <div className="grid grid-cols-1 gap-8 pt-10 sm:grid-cols-3">
-            {stats.map((item, idx) => (
-              <Reveal key={item.label} delay={idx * 110} blur variant="scale">
-                <p className="font-display tabular-nums text-[36px] font-medium leading-none tracking-[-0.02em] text-[#1C1A45] sm:text-[42px]">
-                  {item.value}
-                </p>
-                <p className="mt-2.5 max-w-[240px] text-[14px] leading-[1.5] text-[#555A77]">
-                  {item.label}
-                </p>
-              </Reveal>
-            ))}
+            <div className="mt-16 flex flex-wrap items-center justify-between gap-6">
+              <div className="flex items-center gap-3.5 text-[13px] text-[#F4F7FC]/78">
+                <span className="h-px w-8 bg-white/38" aria-hidden="true" />
+                <span>The LifeThruFaith team · Springfield, IL</span>
+              </div>
+
+              <a
+                href="#leaders"
+                className="group inline-flex h-11 items-center justify-center rounded-full border border-white/28 px-6 text-[14px] font-medium text-[#FFFFFF] backdrop-blur-sm transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#FF6B35] hover:bg-[#FF6B35] hover:text-[#1C1A45]"
+              >
+                <LabelRoll>Meet our team</LabelRoll>
+              </a>
+            </div>
           </div>
         </div>
       </div>

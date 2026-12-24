@@ -43,7 +43,7 @@ html {
 body {
   background-color: #ffffff;
   color: #1c1a45;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -222,6 +222,23 @@ body {
   animation: heroRise 0.9s var(--ease-attune) both;
 }
 
+/* Smooth ambient zoom-in / zoom-out on hero banner photo */
+@keyframes heroKenBurns {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.hero-banner-zoom {
+  animation: heroKenBurns 18s ease-in-out infinite;
+  transform-origin: 50% 48%;
+  will-change: transform;
+}
+
 /* FAQ smooth accordion */
 .accordion-panel {
   display: grid;
@@ -255,7 +272,8 @@ body {
   .approach-panel {
     transition: none !important;
   }
-  .hero-enter {
+  .hero-enter,
+  .hero-banner-zoom {
     animation: none !important;
   }
   .reveal-item {

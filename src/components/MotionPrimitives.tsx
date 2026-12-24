@@ -450,13 +450,17 @@ export function ParallaxFrame({
 
   return (
     <div ref={wrapRef} className={`relative overflow-hidden ${className}`}>
-      <SafeImage
-        src={src}
-        alt={alt}
-        objectPosition={objectPosition}
-        className={`h-[116%] w-full -mt-[8%] object-cover will-change-transform ${imgClassName}`}
+      <div
+        className="h-[116%] w-full -mt-[8%] will-change-transform"
         style={{ transform: `translate3d(0, ${offset}px, 0)` }}
-      />
+      >
+        <SafeImage
+          src={src}
+          alt={alt}
+          objectPosition={objectPosition}
+          className={`h-full w-full object-cover ${imgClassName}`}
+        />
+      </div>
       {children}
     </div>
   );

@@ -28,7 +28,7 @@ export function TherapistsSection({
   return (
     <section
       id="leaders"
-      className="bg-[#F4F7FC] border-y border-[#E2E6F0]"
+      className="relative z-10 rounded-t-[28px] border-y border-[#E2E6F0] bg-[#F4F7FC] shadow-[0_-24px_64px_-20px_rgba(30,27,75,0.28)] sm:rounded-t-[36px]"
     >
       <div className="mx-auto max-w-[1400px] px-6 py-24 sm:px-10 lg:px-12 lg:py-28">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">

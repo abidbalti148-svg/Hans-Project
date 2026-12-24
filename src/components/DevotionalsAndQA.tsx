@@ -22,7 +22,7 @@ export function DevotionalsAndQASection({
   return (
     <section
       id="devotionals"
-      className="border-t border-[#E2E6F0] bg-[#FFFFFF]"
+      className="relative z-10 border-t border-[#E2E6F0] bg-[#FFFFFF]"
     >
       <div className="mx-auto max-w-[1400px] px-6 py-24 sm:px-10 lg:px-12 lg:py-28">
         {/* Part 1: Weekly Devotionals */}
@@ -90,7 +90,7 @@ export function DevotionalsAndQASection({
         <ScrollScaleFrame fromScale={0.95} yOffset={28} className="mt-20">
           <div
             id="qa"
-            className="grid grid-cols-1 gap-10 rounded-[24px] border border-[#E2E6F0] bg-[#F4F7FC] p-7 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-12"
+            className="bg-sunrise grid grid-cols-1 gap-10 rounded-[24px] border border-[#FFD9C4] p-7 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-12"
           >
             <Reveal variant="left" className="lg:col-span-5">
               <p className="mb-3 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#C2410C]">
@@ -101,7 +101,7 @@ export function DevotionalsAndQASection({
                 Honest answers to real questions,{' '}
                 <em className="font-normal italic text-[#555A77]">live.</em>
               </h3>
-              <p className="mt-4 text-[15px] leading-[1.6] text-[#555A77]">
+              <p className="mt-4 text-[15px] leading-[1.6] text-[#1C1A45]/82">
                 Regular interactive video sessions answering faith questions from
                 teens, young adults, and families—no topic is off limits.
               </p>
@@ -116,7 +116,7 @@ export function DevotionalsAndQASection({
               </button>
             </Reveal>
 
-            <div className="divide-y divide-[#E2E6F0] lg:col-span-7">
+            <div className="divide-y divide-[#1C1A45]/14 lg:col-span-7">
               {LIVE_QA_TOPICS.map((qa, idx) => (
                 <Reveal key={qa.id} delay={idx * 90} variant="right">
                   <button
@@ -133,9 +133,9 @@ export function DevotionalsAndQASection({
                       <p className="font-display mt-1 text-[20px] font-normal leading-snug text-[#1C1A45] transition-colors group-hover:text-[#C2410C]">
                         “{qa.question}”
                       </p>
-                      <p className="mt-1 text-[13px] text-[#555A77]">{qa.host}</p>
+                      <p className="mt-1 text-[13px] text-[#1C1A45]/75">{qa.host}</p>
                     </div>
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D4DAE8] bg-[#FFFFFF] text-[#1C1A45] transition-all duration-300 group-hover:border-[#FF6B35] group-hover:bg-[#FF6B35]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#1C1A45]/18 bg-[#FFFFFF]/80 text-[#1C1A45] transition-all duration-300 group-hover:border-[#FF6B35] group-hover:bg-[#FF6B35]">
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </button>

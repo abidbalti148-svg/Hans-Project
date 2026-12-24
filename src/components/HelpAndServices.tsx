@@ -26,7 +26,7 @@ export function WhatWeHelpWithSection({
   return (
     <section
       id="groups"
-      className="relative overflow-hidden bg-[#1E1B4B] text-[#FFFFFF]"
+      className="relative z-10 overflow-x-clip bg-[#1E1B4B] text-[#FFFFFF]"
     >
       {/* Subtle sunrise ambient glow inside dark indigo band */}
       <div
@@ -35,10 +35,10 @@ export function WhatWeHelpWithSection({
       />
 
       <div className="relative mx-auto max-w-[1400px] px-6 py-24 sm:px-10 lg:px-12 lg:py-32">
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Left Sticky Column matching reference */}
-          <div className="lg:col-span-4">
-            <Reveal variant="left" className="lg:sticky lg:top-28">
+          <div className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
+            <Reveal variant="left">
               <p className="mb-4 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#FFD36E]">
                 Groups for every journey
               </p>
@@ -166,8 +166,9 @@ export function ServicesSection({
   return (
     <section
       id="talks"
-      className="border-t border-[#E2E6F0] bg-[#FFFFFF] mx-auto max-w-[1400px] px-6 py-24 sm:px-10 lg:px-12 lg:py-28"
+      className="relative z-10 w-full border-t border-[#E2E6F0] bg-[#FFFFFF]"
     >
+      <div className="mx-auto max-w-[1400px] px-6 py-24 sm:px-10 lg:px-12 lg:py-28">
       <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <Reveal>
           <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#C2410C]">
@@ -271,6 +272,7 @@ export function ServicesSection({
           ))}
         </div>
       </div>
+      </div>
     </section>
   );
 }
@@ -279,7 +281,8 @@ export function ApproachesSection() {
   const [activeId, setActiveId] = useState(FOUR_LIGHTS[0].id);
 
   return (
-    <section className="mx-auto max-w-[1400px] border-t border-[#E2E6F0] px-6 py-24 sm:px-10 lg:px-12 lg:py-32">
+    <section className="relative z-10 w-full border-t border-[#E2E6F0] bg-[#FFFFFF]">
+      <div className="mx-auto max-w-[1400px] px-6 py-24 sm:px-10 lg:px-12 lg:py-32">
       <div className="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <Reveal>
           <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#C2410C]">
@@ -435,6 +438,7 @@ export function ApproachesSection() {
             </div>
           );
         })}
+      </div>
       </div>
     </section>
   );

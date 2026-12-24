@@ -23,7 +23,7 @@ export function HowItStartsSection() {
   return (
     <section
       id="gatherings"
-      className="border-y border-[#E2E6F0] bg-[#F4F7FC]"
+      className="relative z-10 border-y border-[#E2E6F0] bg-[#F4F7FC]"
     >
       <div className="mx-auto max-w-[1400px] px-6 py-24 sm:px-10 lg:px-12 lg:py-32">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-start lg:gap-12">
@@ -109,7 +109,8 @@ export function HowItStartsSection() {
 
 export function BentoSection() {
   return (
-    <section className="mx-auto max-w-[1400px] px-6 py-24 sm:px-10 lg:px-12 lg:py-28">
+    <section className="relative z-10 w-full bg-[#FFFFFF]">
+      <div className="mx-auto max-w-[1400px] px-6 py-24 sm:px-10 lg:px-12 lg:py-28">
       <Reveal className="mb-12 max-w-[580px]">
         <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#C2410C]">
           Faith in daily life
@@ -163,17 +164,13 @@ export function BentoSection() {
           </ParallaxFrame>
         </Reveal>
 
-        {/* First visit practical details across 4 clean cards */}
+        {/* First visit practical details across 4 clean cards — sunrise gradient on all 4 */}
         {FIRST_VISIT_INFO.map((info, idx) => (
           <Reveal
             key={info.label}
             delay={idx * 80}
             variant="scale"
-            className={`flex flex-col justify-between rounded-[22px] border border-[#E2E6F0] p-6 ${
-              idx === 0
-                ? 'bg-sunrise text-[#1C1A45]'
-                : 'bg-[#FFFFFF] text-[#1C1A45]'
-            }`}
+            className="bg-sunrise flex flex-col justify-between rounded-[22px] border border-[#FFD9C4] p-6 text-[#1C1A45]"
           >
             {idx % 2 === 0 ? (
               <Sparkles className="h-5 w-5 text-[#C2410C]" />
@@ -184,12 +181,13 @@ export function BentoSection() {
               <h3 className="text-[16px] font-semibold tracking-[-0.01em] text-[#1C1A45]">
                 {info.label}
               </h3>
-              <p className="mt-2 text-[14px] leading-[1.55] text-[#555A77]">
+              <p className="mt-2 text-[14px] leading-[1.55] text-[#1C1A45]/80">
                 {info.text}
               </p>
             </div>
           </Reveal>
         ))}
+      </div>
       </div>
     </section>
   );
@@ -207,12 +205,12 @@ export function FeesSection() {
   return (
     <section
       id="events"
-      className="border-y border-[#E2E6F0] bg-[#F4F7FC]"
+      className="relative z-10 border-y border-[#E2E6F0] bg-[#F4F7FC]"
     >
       <div className="mx-auto max-w-[1400px] px-6 py-24 sm:px-10 lg:px-12 lg:py-28">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
           {/* Upcoming Events Schedule Table */}
-          <div className="lg:col-span-7">
+          <div className="flex flex-col lg:col-span-7">
             <Reveal>
               <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#C2410C]">
                 Upcoming
@@ -222,15 +220,15 @@ export function FeesSection() {
               </h2>
             </Reveal>
 
-            <Reveal className="mt-8 overflow-hidden rounded-[22px] border border-[#E2E6F0] bg-[#FFFFFF]">
-              <div className="divide-y divide-[#E2E6F0]">
+            <Reveal className="mt-8 flex flex-1 flex-col overflow-hidden rounded-[24px] border border-[#E2E6F0] bg-[#FFFFFF]">
+              <div className="flex h-full flex-col divide-y divide-[#E2E6F0]">
                 {EVENTS.map((ev) => (
                   <div
                     key={ev.title}
-                    className="flex flex-col gap-4 p-6 transition-colors hover:bg-[#F4F7FC]/70 sm:flex-row sm:items-start sm:gap-6"
+                    className="flex flex-1 flex-col justify-center gap-3 px-6 py-4 transition-colors hover:bg-[#F4F7FC]/70 sm:flex-row sm:items-center sm:gap-6"
                   >
                     <div className="shrink-0 sm:w-[92px]">
-                      <p className="font-display tabular-nums text-[32px] leading-none text-[#1C1A45]">
+                      <p className="font-display tabular-nums text-[30px] leading-none text-[#1C1A45]">
                         {ev.day}
                       </p>
                       <p className="mt-1 text-[12px] font-medium text-[#C2410C]">
@@ -238,13 +236,13 @@ export function FeesSection() {
                       </p>
                     </div>
                     <div className="flex-1">
-                      <h3 className="text-[18px] font-semibold leading-snug text-[#1C1A45]">
+                      <h3 className="text-[17px] font-semibold leading-snug text-[#1C1A45]">
                         {ev.title}
                       </h3>
-                      <p className="mt-1.5 text-[14px] leading-[1.55] text-[#555A77]">
+                      <p className="mt-1 text-[14px] leading-[1.45] text-[#555A77]">
                         {ev.detail}
                       </p>
-                      <p className="mt-2.5 text-[13px] font-medium text-[#1F6FC5]">
+                      <p className="mt-1.5 text-[13px] font-medium text-[#1F6FC5]">
                         {ev.when} · {ev.where}
                       </p>
                     </div>
@@ -255,31 +253,40 @@ export function FeesSection() {
           </div>
 
           {/* Interactive Give Online Card */}
-          <div id="give" className="lg:col-span-5">
-            <Reveal className="rounded-[24px] border border-[#E2E6F0] bg-[#FFFFFF] p-7 shadow-[0_18px_46px_-26px_rgba(28,26,69,0.2)]">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#C2410C]">
+          <div id="give" className="flex flex-col lg:col-span-5">
+            <Reveal>
+              <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#C2410C]">
                 Give
               </p>
-              <h3 className="font-display mt-2 text-[28px] font-medium leading-[1.12] tracking-[-0.015em] text-[#1C1A45]">
-                Support our mission with your generosity
-              </h3>
+              <h2 className="font-display text-balance text-[28px] font-medium leading-[1.08] tracking-[-0.02em] text-[#1C1A45] sm:text-[34px] lg:text-[42px]">
+                Support our mission
+              </h2>
+            </Reveal>
 
-              {/* Breakdown bars */}
-              <div className="mt-5 space-y-2.5 border-y border-[#E2E6F0] py-4">
-                {GIVING_BREAKDOWN.map((row) => (
-                  <div key={row.label} className="space-y-1">
-                    <div className="flex justify-between text-[12px] text-[#555A77]">
-                      <span>{row.label}</span>
-                      <span className="tabular-nums font-semibold text-[#1C1A45]">{row.pct}%</span>
+            <Reveal className="mt-8 flex flex-1 flex-col justify-between rounded-[24px] border border-[#E2E6F0] bg-[#FFFFFF] p-7 shadow-[0_18px_46px_-26px_rgba(28,26,69,0.2)]">
+              <div>
+                <p className="text-[14px] leading-[1.5] text-[#555A77]">
+                  Support our mission with your generosity—every gift helps keep
+                  videos and devotionals open to all.
+                </p>
+
+                {/* Breakdown bars */}
+                <div className="mt-5 space-y-2.5 border-y border-[#E2E6F0] py-4">
+                  {GIVING_BREAKDOWN.map((row) => (
+                    <div key={row.label} className="space-y-1">
+                      <div className="flex justify-between text-[12px] text-[#555A77]">
+                        <span>{row.label}</span>
+                        <span className="tabular-nums font-semibold text-[#1C1A45]">{row.pct}%</span>
+                      </div>
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#F4F7FC]">
+                        <div
+                          className="h-full rounded-full"
+                          style={{ width: `${row.pct}%`, backgroundColor: row.color }}
+                        />
+                      </div>
                     </div>
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#F4F7FC]">
-                      <div
-                        className="h-full rounded-full"
-                        style={{ width: `${row.pct}%`, backgroundColor: row.color }}
-                      />
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
 
               {donated ? (
@@ -385,8 +392,9 @@ export function JournalSection({
   return (
     <section
       id="stories"
-      className="mx-auto max-w-[1400px] px-6 py-24 sm:px-10 lg:px-12 lg:py-28"
+      className="relative z-10 w-full bg-[#FFFFFF]"
     >
+      <div className="mx-auto max-w-[1400px] px-6 py-24 sm:px-10 lg:px-12 lg:py-28">
       <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <Reveal>
           <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#C2410C]">
@@ -447,6 +455,7 @@ export function JournalSection({
             </article>
           </Reveal>
         ))}
+      </div>
       </div>
     </section>
   );
